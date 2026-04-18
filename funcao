@@ -1,0 +1,57 @@
+algoritmo "Calculadora"
+
+var
+  num1: inteiro
+  num2: inteiro
+  operacao: caracter
+  total: inteiro
+
+funcao somar(var1: inteiro, var2: inteiro): inteiro
+  inicio
+    retorne var1 + var2
+fimfuncao
+
+funcao subtracao(var1: inteiro, var2: inteiro): inteiro
+  inicio
+    retorne var1 - var2
+fimfuncao
+
+funcao multiplicacao(var1: inteiro, var2: inteiro): inteiro
+  inicio
+    retorne var1 * var2
+fimfuncao
+
+funcao divisao(var1: inteiro, var2: inteiro): inteiro
+  inicio
+    retorne var1 / var2
+fimfuncao
+
+inicio
+  escreval("Qual é a operacao?")
+  leia(operacao)
+
+  escreval("Escreva primeiro valor:")
+  leia(num1)
+
+  escreval("Escreva segundo valor:")
+  leia(num2)
+
+  se(operacao = "+" ou operacao = "-" ou operacao = "/" ou operacao = "*") entao
+
+    escolha(operacao)
+      caso "+"
+        total <- somar(num1, num2)
+      caso "-"
+        total <- subtracao(num1, num2)
+      caso "/"
+        total <- divisao(num1, num2)
+      caso "*"
+        total <- multiplicacao(num1, num2)
+    fimescolha
+
+    escreval("Resultado: " + total)
+  senao
+    escreval("Operacao invalida")
+  fimse
+  
+fimalgoritmo
